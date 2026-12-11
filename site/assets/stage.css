@@ -1,0 +1,2 @@
+/* Auf der Website steuert die Seite die Buehne: die Leiste des Overlays bleibt verborgen */
+#bar, #micWarning, #stats, .hot { display: none !important; }

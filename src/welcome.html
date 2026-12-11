@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <title>Whipcap</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <header>
+    <canvas id="scene" width="472" height="132" aria-hidden="true"></canvas>
+    <h1 data-i18n="welcomeTitle"></h1>
+    <p data-i18n="welcomeText"></p>
+  </header>
+
+  <main>
+    <label class="row">
+      <input type="checkbox" id="mic">
+      <span><strong data-i18n="welcomeMic"></strong><small data-i18n="welcomeMicHelp"></small></span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="autostart">
+      <span><strong data-i18n="welcomeAutostart"></strong><small data-i18n="welcomeAutostartHelp"></small></span>
+    </label>
+    <div class="row">
+      <span><strong data-i18n="welcomeClaude"></strong><small data-i18n="welcomeClaudeHelp"></small></span>
+      <button id="connect" type="button"></button>
+    </div>
+  </main>
+
+  <footer>
+    <button id="start" type="button" data-i18n="welcomeStart"></button>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="draw.js"></script>
+  <script src="whip.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

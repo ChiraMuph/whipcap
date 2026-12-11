@@ -1,0 +1,77 @@
+{
+  "name": "whipcap",
+  "version": "1.0.0",
+  "description": "Whipcap: Klatschen, und das Strichmaennchen treibt die kleine Taste neben dem Chatfeld an.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "smoke": "electron test/smoke.js",
+    "postinstall": "install-electron",
+    "smoke:mic": "electron test/mic-e2e.js",
+    "smoke:setup": "electron test/setup-e2e.js",
+    "icon": "electron build/make-icon.js",
+    "dist": "electron-builder --win --publish never",
+    "smoke:dist": "node test/packaged-e2e.js",
+    "site": "node site/build.js",
+    "site:preview": "node site/serve.js",
+    "og": "electron build/make-og.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "koffi": "^3.5.0"
+  },
+  "productName": "Whipcap",
+  "author": "Whipcap",
+  "build": {
+    "appId": "app.whipcap.desktop",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "welcome-preload.js",
+      "composer.js",
+      "composer-watch.ps1",
+      "claude-window.js",
+      "claude-status.js",
+      "hook.js",
+      "hooks-config.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "composer-watch.ps1",
+      "node_modules/koffi/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build/hook/whipcap-hook.cmd",
+        "to": "hook/whipcap-hook.cmd"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Whipcap-${version}-win.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "include": "build/installer.nsh",
+      "artifactName": "Whipcap-Setup.${ext}"
+    }
+  },
+  "license": "MIT"
+}

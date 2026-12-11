@@ -1,0 +1,128 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font: 11px "Segoe UI", system-ui, sans-serif;
+  color: #f2f0ea;
+}
+
+#stage { display: block; width: 100%; height: 100%; }
+
+#bar {
+  position: fixed;
+  width: max-content;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: rgba(28, 27, 25, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+
+body.hover #bar { opacity: 1; pointer-events: auto; }
+
+.hot {
+  position: fixed;
+  /* fast unsichtbar: komplett transparente Pixel wuerden Klicks durchlassen */
+  background: rgba(0, 0, 0, 0.004);
+  cursor: move;
+}
+
+body.locked .hot { display: none; }
+
+button {
+  height: 22px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: rgba(255, 255, 255, 0.22); }
+button:focus-visible, input:focus-visible { outline: 2px solid #8fa0ff; outline-offset: 1px; }
+
+#btnTest { padding: 0 8px; background: #2536c4; font-weight: 600; white-space: nowrap; }
+#btnTest:hover { background: #3d50e0; }
+#btnClose:hover { background: #c4392f; }
+#count { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; color: #ffd23f; font-weight: 700; }
+
+svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button .slash { display: none; }
+button.off { color: #ff8a75; }
+button.off .slash { display: inline; }
+button.off .waves { display: none; }
+#btnLock.active { background: #ffd23f; color: #15121f; }
+
+#sens {
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#slider { width: 100%; height: 12px; accent-color: #8fa0ff; cursor: pointer; }
+
+#meter {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+#level { width: 100%; height: 100%; background: #7ccf8a; transform: scaleX(0); transform-origin: left; }
+#level.loud { background: #ffb347; }
+#threshold { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+
+#micWarning {
+  position: fixed;
+  padding: 0 7px;
+  background: rgba(160, 40, 30, 0.92);
+  color: #fff;
+}
+
+#micWarning[hidden], body.hover #micWarning { display: none; }
+
+#stats {
+  position: fixed;
+  width: 176px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: rgba(28, 27, 25, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+#stats[hidden] { display: none; }
+#stats table { width: 100%; border-collapse: collapse; line-height: 15px; }
+#stats th { font-weight: 400; color: #b9b5ab; text-align: right; }
+#stats td + td { text-align: right; color: #ffd23f; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Click-Through: nur der Entsperr-Knopf bleibt */
+body.locked #bar { background: transparent; border-color: transparent; }
+body.locked #bar > :not(#btnLock) { visibility: hidden; }

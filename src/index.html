@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <title>Whipcap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div id="hotMascot" class="hot" data-i18n-title="petTitle"></div>
+  <div id="hotStick" class="hot" data-i18n-title="dragTitle"></div>
+
+  <div id="bar">
+    <button id="btnMic" data-i18n-title="micTitle">
+      <svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2.5M5.5 15h5"/><path class="slash" d="M2 2l12 12"/></svg>
+    </button>
+    <div id="sens" data-i18n-title="sensitivityTitle">
+      <input id="slider" type="range" min="0" max="100" step="1">
+      <div id="meter"><div id="level"></div><div id="threshold"></div></div>
+    </div>
+    <button id="btnCalibrate" data-i18n-title="calibrateTitle">
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5"/><path d="M8 0.8v3M8 12.2v3M0.8 8h3M12.2 8h3"/></svg>
+    </button>
+    <button id="btnTest" data-i18n="testWhip"></button>
+    <span id="count" data-i18n-title="hitsTodayTitle">0</span>
+    <button id="btnCookie" data-i18n-title="cookieTitle">
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3"/><path d="M6 5.8h.01M10.2 7h.01M7 10h.01M10.4 10.6h.01"/></svg>
+    </button>
+    <button id="btnStats" data-i18n-title="statsTitle">
+      <svg viewBox="0 0 16 16"><path d="M3 14V9M8 14V3M13 14V6.5"/></svg>
+    </button>
+    <button id="btnSound" data-i18n-title="soundTitle">
+      <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3.5v11L5 10H2z"/><path class="waves" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6.3 6.3 0 0 1 0 9"/><path class="slash" d="M2 2l12 12"/></svg>
+    </button>
+    <button id="btnLock" data-i18n-title="lockTitle">
+      <svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path class="shackle" d="M5 7V5a3 3 0 0 1 6 0"/></svg>
+    </button>
+    <button id="btnClose" data-i18n-title="closeTitle">
+      <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+
+  <div id="stats" hidden>
+    <table>
+      <tr><th></th><th data-i18n="today"></th><th data-i18n="week"></th></tr>
+      <tr><td data-i18n="hits"></td><td id="hitsDay"></td><td id="hitsWeek"></td></tr>
+      <tr><td data-i18n="cookies"></td><td id="cookiesDay"></td><td id="cookiesWeek"></td></tr>
+      <tr><td data-i18n="tasks"></td><td id="tasksDay"></td><td id="tasksWeek"></td></tr>
+    </table>
+  </div>
+
+  <button id="micWarning" hidden>
+    <svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2.5M5.5 15h5M2 2l12 12"/></svg>
+    <span data-i18n="micBlockedShort"></span>
+  </button>
+
+  <script src="i18n.js"></script>
+  <script src="clap-detector.js"></script>
+  <script src="stats.js"></script>
+  <script src="sfx.js"></script>
+  <script src="mic.js"></script>
+  <script src="draw.js"></script>
+  <script src="whip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test/shots/
+site/dist/
+
+# bleibt auf diesem PC
+private/
+docs/
+CLAUDE.md
+.claude/

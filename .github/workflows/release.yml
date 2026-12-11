@@ -1,0 +1,39 @@
+# Ein Versions-Tag baut Installer und ZIP, legt das Release an und veroeffentlicht die Website neu.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Tag passt zur Version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Pruefsummen
+        run: cd dist && sha256sum Whipcap-Setup.exe Whipcap-*-win.zip > SHA256.txt
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/Whipcap-Setup.exe dist/Whipcap-*-win.zip dist/SHA256.txt --title "Whipcap ${GITHUB_REF_NAME#v}" --generate-notes
+      # Pages darf nur vom Hauptzweig veroeffentlicht werden, darum als eigener Lauf auf main
+      - name: Website neu bauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
