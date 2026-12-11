@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 const { build } = require('../site/build.js');
 const content = require('../site/content.js');
+const { base } = require('../site/config.js');
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'whipcap-site-'));
 build(out);
@@ -38,7 +39,8 @@ test('jede eingebundene Datei ist da und nichts kommt von fremden Servern', () =
     for (const [, tag, url] of html.matchAll(/<(script|link|img|iframe)\b[^>]*?(?:src|href)="([^"]+)"/g)) {
       assert.ok(!/^(https?:)?\/\//.test(url), `${page}: ${tag} laedt ${url}`);
       const file = url.split(/[?#]/)[0];
-      const target = file.startsWith('/') ? path.join(out, file) : path.join(out, path.dirname(page), file);
+      // absolute Pfade (404-Seite) beginnen mit dem Unterordner, unter dem die Website liegt
+      const target = file.startsWith('/') ? path.join(out, file.replace(base, '/')) : path.join(out, path.dirname(page), file);
       assert.ok(fs.existsSync(target), `${page}: ${url} fehlt`);
     }
   }
